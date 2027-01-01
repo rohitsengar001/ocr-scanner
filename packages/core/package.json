@@ -1,0 +1,144 @@
+{
+  "name": "@rohitsengar001/ocr-scanner-core",
+  "version": "0.1.1",
+  "description": "Self-hosted OCR for Node.js and browsers with a Google Vision compatible API.",
+  "keywords": [
+    "ocr",
+    "text-recognition",
+    "text-detection",
+    "document-scanner",
+    "tesseract",
+    "self-hosted",
+    "google-vision",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "ocr-scanner contributors",
+  "homepage": "https://github.com/rohitsengar001/ocr-scanner#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rohitsengar001/ocr-scanner.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/rohitsengar001/ocr-scanner/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "browser": {
+        "import": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.browser.js"
+        },
+        "require": {
+          "types": "./dist/index.d.cts",
+          "default": "./dist/index.browser.cjs"
+        }
+      },
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./local": {
+      "browser": {
+        "import": {
+          "types": "./dist/local.d.ts",
+          "default": "./dist/local.browser.js"
+        },
+        "require": {
+          "types": "./dist/local.d.cts",
+          "default": "./dist/local.browser.cjs"
+        }
+      },
+      "import": {
+        "types": "./dist/local.d.ts",
+        "default": "./dist/local.js"
+      },
+      "require": {
+        "types": "./dist/local.d.cts",
+        "default": "./dist/local.cjs"
+      }
+    },
+    "./http": {
+      "import": {
+        "types": "./dist/http.d.ts",
+        "default": "./dist/http.js"
+      },
+      "require": {
+        "types": "./dist/http.d.cts",
+        "default": "./dist/http.cjs"
+      }
+    },
+    "./preprocess/sharp": {
+      "import": {
+        "types": "./dist/preprocess/sharp.d.ts",
+        "default": "./dist/preprocess/sharp.js"
+      },
+      "require": {
+        "types": "./dist/preprocess/sharp.d.cts",
+        "default": "./dist/preprocess/sharp.cjs"
+      }
+    },
+    "./preprocess/canvas": {
+      "import": {
+        "types": "./dist/preprocess/canvas.d.ts",
+        "default": "./dist/preprocess/canvas.js"
+      },
+      "require": {
+        "types": "./dist/preprocess/canvas.d.cts",
+        "default": "./dist/preprocess/canvas.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "local": [
+        "./dist/local.d.cts"
+      ],
+      "http": [
+        "./dist/http.d.cts"
+      ],
+      "preprocess/sharp": [
+        "./dist/preprocess/sharp.d.cts"
+      ],
+      "preprocess/canvas": [
+        "./dist/preprocess/canvas.d.cts"
+      ]
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "tesseract.js": "^7.0.0"
+  },
+  "peerDependencies": {
+    "sharp": ">=0.35.5"
+  },
+  "peerDependenciesMeta": {
+    "sharp": {
+      "optional": true
+    }
+  }
+}

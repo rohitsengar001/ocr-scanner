@@ -1,0 +1,103 @@
+{
+  "name": "@rohitsengar001/ocr-scanner-nextjs",
+  "version": "0.1.1",
+  "description": "Next.js route handler and React hook for self-hosted OCR with a Google Vision compatible API.",
+  "keywords": [
+    "ocr",
+    "text-recognition",
+    "text-detection",
+    "document-scanner",
+    "tesseract",
+    "self-hosted",
+    "nextjs",
+    "next",
+    "react"
+  ],
+  "license": "MIT",
+  "author": "ocr-scanner contributors",
+  "homepage": "https://github.com/rohitsengar001/ocr-scanner#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rohitsengar001/ocr-scanner.git",
+    "directory": "packages/nextjs"
+  },
+  "bugs": {
+    "url": "https://github.com/rohitsengar001/ocr-scanner/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./server": {
+      "import": {
+        "types": "./dist/server.d.ts",
+        "default": "./dist/server.js"
+      },
+      "require": {
+        "types": "./dist/server.d.cts",
+        "default": "./dist/server.cjs"
+      }
+    },
+    "./client": {
+      "import": {
+        "types": "./dist/client.d.ts",
+        "default": "./dist/client.js"
+      },
+      "require": {
+        "types": "./dist/client.d.cts",
+        "default": "./dist/client.cjs"
+      }
+    },
+    "./config": {
+      "import": {
+        "types": "./dist/config.d.ts",
+        "default": "./dist/config.js"
+      },
+      "require": {
+        "types": "./dist/config.d.cts",
+        "default": "./dist/config.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "server": [
+        "./dist/server.d.cts"
+      ],
+      "client": [
+        "./dist/client.d.cts"
+      ],
+      "config": [
+        "./dist/config.d.cts"
+      ]
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rohitsengar001/ocr-scanner-core": "^0.1.1"
+  },
+  "peerDependencies": {
+    "next": "^15.0.0 || ^16.0.0",
+    "react": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/dom": "^10.4.0",
+    "@types/react": "^19.2.0",
+    "next": "^16.5.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}

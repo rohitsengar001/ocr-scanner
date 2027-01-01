@@ -1,0 +1,7 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "paths": { "#platform": ["./src/engine/platform.node.ts"] }
+  },
+  "include": ["src", "test", "tsup.config.ts"]
+}

@@ -1,0 +1,38 @@
+name: Release
+
+# Opens a "Version Packages" pull request while changesets are pending, and
+# publishes to npm once that pull request is merged. See docs/publishing.md.
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency: release
+
+jobs:
+  release:
+    # Stays off until you set the repository variable RELEASES_ENABLED to true.
+    if: vars.RELEASES_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: npm
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write # Trusted publishing and provenance, without an npm token.
+    steps:
+      # No dependency cache here: a poisoned cache could reach a release.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: npm ci
+      - uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          version-script: npm run version-packages
+          publish-script: npm run release
+        env:
+          NPM_CONFIG_PROVENANCE: 'true'

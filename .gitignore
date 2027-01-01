@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+docs/.vitepress/cache/
+docs/public/ocr/
+*.tgz
+*.log
+*.tsbuildinfo
+.env*
+.DS_Store
+.idea/
+.vscode/

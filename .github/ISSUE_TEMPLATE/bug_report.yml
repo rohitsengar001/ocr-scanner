@@ -1,0 +1,35 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not report security problems here. Use the "Report a vulnerability" button on the Security tab.
+        Remove personal data from images before you attach them.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options: [core, angular, nestjs, nextjs]
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps or code to reproduce it
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: Package 0.1.0, Node.js 24, Next.js 16, Windows 11
+    validations:
+      required: true

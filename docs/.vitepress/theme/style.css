@@ -1,0 +1,108 @@
+:root {
+  --khata: #a3182d;
+  --stamp: #4a3db0;
+  --stamp-soft: #e9e6fa;
+
+  --vp-font-family-base: Mukta, 'Nirmala UI', system-ui, sans-serif;
+  --vp-c-brand-1: #a3182d;
+  --vp-c-brand-2: #841021;
+  --vp-c-brand-3: #a3182d;
+  --vp-c-brand-soft: #a3182d1a;
+  --vp-c-text-1: #1d2238;
+  --vp-c-text-2: #565c73;
+  --vp-c-bg-alt: #f2f5f1;
+  --vp-c-bg-soft: #f2f5f1;
+  --vp-home-hero-name-color: #a3182d;
+}
+
+.dark {
+  --khata: #7d1625;
+  --stamp-soft: #353062;
+
+  --vp-c-brand-1: #ff9aa5;
+  --vp-c-brand-2: #c23348;
+  --vp-c-brand-3: #b0263b;
+  --vp-c-brand-soft: #ff9aa524;
+  --vp-c-text-1: #e9ebf3;
+  --vp-c-text-2: #a9aec2;
+  --vp-c-bg: #181b2c;
+  --vp-c-bg-alt: #121523;
+  --vp-c-bg-soft: #202438;
+  --vp-c-bg-elv: #202438;
+}
+
+/* Mukta looks smaller than the font that the theme was made for. */
+.vp-doc {
+  font-size: 17px;
+}
+
+.playground select {
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 10px;
+  color: inherit;
+  appearance: auto;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-text-3);
+  border-radius: 4px;
+}
+
+.playground pre {
+  max-width: 100%;
+  max-height: 420px;
+  padding: 12px;
+  margin: 0 0 8px;
+  overflow: auto;
+  font-family: var(--vp-font-family-mono);
+  font-size: 14px;
+  line-height: 1.55;
+  background: var(--vp-c-bg-soft);
+}
+
+.playground .snippet pre {
+  width: 100%;
+  margin: 0;
+}
+
+.playground .quiet {
+  min-height: 28px;
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.playground :is(a, button, select, input, pre):focus-visible {
+  outline: 3px solid var(--stamp);
+  outline-offset: 2px;
+}
+
+.dark .playground :is(a, button, select, input, pre):focus-visible {
+  outline-color: #a9a0ff;
+}
+
+.wide-page {
+  max-width: 1200px;
+  padding: 48px 24px 64px;
+  margin: 0 auto;
+}
+
+.wide-page h1 {
+  max-width: 17ch;
+  font-size: clamp(38px, 6vw, 64px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.wide-page :is(p, ul) {
+  max-width: 68ch;
+}
+
+.wide-page > h1 + p {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.wide-page .playground :is(p, ul, ol, dl) {
+  margin: 0;
+}
